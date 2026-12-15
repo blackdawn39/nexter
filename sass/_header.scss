@@ -1,0 +1,78 @@
+@use "base" as *;
+
+.header {
+    grid-column: full-start / col-end 6;
+    min-height: max(60rem, 88vh);
+    padding: 4rem clamp(2rem, 6vw, 8rem);
+    background:
+        linear-gradient(to top, rgba($color-secondary, .9), rgba($color-secondary, 0) 45%),
+        linear-gradient(100deg, rgba($color-secondary, .92) 20%, rgba($color-secondary, .45)),
+        url(../img/hero.jpeg) center / cover $color-secondary;
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 4rem;
+
+    @include down($bp-large) {
+        grid-template-rows: 1fr auto;
+        grid-column: full-start / full-end;
+    }
+
+    @include down($bp-small) {
+        min-height: calc(100svh - $bar-size-mobile);
+    }
+
+    &__logo {
+        width: auto;
+        height: 3rem;
+
+        @include down($bp-large) { display: none; }
+    }
+
+    &__content {
+        align-self: center;
+        max-width: 62rem;
+
+        display: grid;
+        justify-items: start;
+        gap: 2rem;
+    }
+
+    &__text {
+        max-width: 48rem;
+        color: $color-grey-light-1;
+    }
+
+    &__seenon-text {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        font-size: 1.5rem;
+        color: $color-grey-light-2;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: currentColor;
+        }
+    }
+
+    &__seenon-logos {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: clamp(1.5rem, 3vw, 3rem);
+
+        // Without min-width: 0 the logos overflow narrow screens
+        li { min-width: 0; }
+
+        img {
+            width: auto;
+            max-height: 2.5rem;
+            filter: brightness(80%);
+        }
+    }
+}

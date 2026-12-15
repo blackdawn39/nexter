@@ -1,0 +1,124 @@
+@use "base" as *;
+
+.sidebar {
+    grid-column: sidebar-start / sidebar-end;
+    grid-row: 1 / span 2;
+    background-color: $color-primary;
+
+    @include down($bp-large) {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        height: $bar-size-mobile;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 .5rem 0 2rem;
+        background-color: $color-secondary;
+        border-bottom: 1px solid rgba($color-primary, .4);
+    }
+
+    // The logo moves into the bar on small screens; on desktop it is in the hero
+    &__logo {
+        display: none;
+        padding: 1rem 0;
+
+        @include down($bp-large) { display: block; }
+
+        img {
+            width: auto;
+            height: 2.6rem;
+        }
+    }
+}
+
+.nav-btn {
+    position: sticky;
+    top: 2rem;
+    width: 100%;
+    height: 6rem;
+    border: none;
+    background: none;
+    color: $color-secondary;
+    cursor: pointer;
+
+    display: grid;
+    place-content: center;
+    gap: 1.1rem;
+
+    @include down($bp-large) {
+        position: static;
+        color: $color-primary;
+        width: 6rem;
+        height: 100%;
+        gap: .8rem;
+    }
+
+    &:focus-visible {
+        outline-color: $color-secondary;
+        outline-offset: -6px;
+
+        @include down($bp-large) { outline-color: $color-primary; }
+    }
+
+    &__line {
+        width: 4rem;
+        height: 2px;
+        background-color: currentColor;
+        transition: transform .2s, opacity .2s;
+
+        @include down($bp-large) { width: 3rem; }
+    }
+
+    // The lines become a cross while the menu is open (offset = gap + thickness)
+    .sidebar:has(.menu:popover-open) & {
+        .nav-btn__line:nth-child(1) { transform: translateY(calc(1.1rem + 2px)) rotate(45deg); }
+        .nav-btn__line:nth-child(2) { opacity: 0; }
+        .nav-btn__line:nth-child(3) { transform: translateY(calc(-1.1rem - 2px)) rotate(-45deg); }
+
+        @include down($bp-large) {
+            .nav-btn__line:nth-child(1) { transform: translateY(calc(.8rem + 2px)) rotate(45deg); }
+            .nav-btn__line:nth-child(3) { transform: translateY(calc(-.8rem - 2px)) rotate(-45deg); }
+        }
+    }
+}
+
+.menu {
+    position: fixed;
+    inset: 0 auto 0 $bar-size;
+    width: 36rem;
+    height: 100%;
+    margin: 0;
+    padding: 4rem;
+    border: none;
+    overflow-y: auto;
+    background-color: $color-secondary;
+    color: #fff;
+
+    @include down($bp-large) {
+        inset: $bar-size-mobile 0 auto;
+        width: 100%;
+        height: auto;
+        max-height: calc(100% - $bar-size-mobile);
+        padding: 2rem;
+    }
+
+    &:popover-open {
+        display: flex;
+        flex-direction: column;
+        justify-content: safe center;
+    }
+
+    &__link {
+        display: block;
+        padding: 1.6rem 1rem;
+        border-bottom: 1px solid rgba(#fff, .12);
+        color: inherit;
+        font-family: $font-display;
+        font-size: 2.2rem;
+        text-decoration: none;
+
+        &:hover { color: $color-primary; }
+        &:focus-visible { outline-offset: -3px; }
+    }
+}

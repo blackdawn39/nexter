@@ -1,0 +1,117 @@
+@use "base" as *;
+
+.homes {
+    grid-column: center-start / center-end;
+    padding: $section-space 0;
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+        gap: clamp(3rem, 4vw, 5rem);
+    }
+}
+
+.home {
+    background-color: $color-grey-light-1;
+    transition: box-shadow .3s;
+
+    display: flex;
+    flex-direction: column;
+
+    @media (hover: hover) {
+        &:hover { box-shadow: 0 2rem 5rem rgba($color-secondary, .18); }
+    }
+
+    // Picture, heart and name are stacked in the same grid cell
+    &__media {
+        display: grid;
+
+        > * { grid-area: 1 / 1; }
+    }
+
+    &__img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+    }
+
+    &__name {
+        align-self: end;
+        justify-self: center;
+        width: 84%;
+        padding: 1.2rem;
+        transform: translateY(50%);
+        background-color: $color-secondary;
+        color: #fff;
+        text-align: center;
+    }
+
+    &__details {
+        flex: 1;
+        padding: 5rem 2.5rem 3rem;
+
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        svg {
+            flex: none;
+            width: 2rem;
+            height: 2rem;
+            fill: $color-primary;
+        }
+    }
+
+    &__price {
+        font-family: $font-display;
+        font-size: 2.2rem;
+        line-height: 1;
+        color: $color-grey-dark-1;
+    }
+}
+
+.like {
+    justify-self: end;
+    align-self: start;
+    z-index: 1;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin: 1rem;
+    border-radius: 50%;
+    background-color: rgba($color-secondary, .85);
+    // A light ring keeps the button visible on dark pictures
+    box-shadow: 0 0 0 1px rgba(#fff, .5);
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+
+    &__icon {
+        width: 2.2rem;
+        height: 2.2rem;
+        fill: #fff;
+
+        &--full {
+            display: none;
+            fill: $color-primary;
+        }
+    }
+
+    &:has(:checked) {
+        .like__icon { display: none; }
+        .like__icon--full { display: block; }
+    }
+
+    &:has(:focus-visible) {
+        outline: 3px solid $color-primary;
+        outline-offset: 2px;
+    }
+}

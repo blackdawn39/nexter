@@ -1,0 +1,57 @@
+@use "base" as *;
+
+.footer {
+    grid-column: full-start / full-end;
+    padding: clamp(5rem, 7vw, 8rem) 2rem;
+    background-color: $color-secondary;
+}
+
+.contact {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    padding-bottom: clamp(5rem, 6vw, 7rem);
+    color: $color-grey-light-1;
+    text-align: center;
+
+    // An email address reads better in its normal case
+    &__btn { text-transform: none; }
+}
+
+.nav {
+    max-width: 120rem;
+    margin: 0 auto;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(#fff, .12);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+
+    @include down($bp-small) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 1rem;
+    }
+
+    &__link {
+        display: block;
+        padding: 1.5rem 1rem;
+        color: #fff;
+        font-family: $font-display;
+        font-size: 1.5rem;
+        text-align: center;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background-color .2s;
+
+        &:hover { background-color: rgba(#fff, .08); }
+    }
+}
+
+.copyright {
+    max-width: 70rem;
+    margin: 5rem auto 0;
+    font-size: 1.5rem;
+    color: $color-grey-light-2;
+    text-align: center;
+}

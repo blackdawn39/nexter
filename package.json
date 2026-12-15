@@ -1,0 +1,27 @@
+{
+  "name": "nexter",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Nexter luxury real estate website",
+  "scripts": {
+    "start": "npm-run-all build:css --parallel watch:sass devserver",
+    "watch:sass": "sass --watch --no-source-map sass/main.scss css/style.css",
+    "devserver": "browser-sync start --server --files \"*.html, css/*.css, js/*.js\" --port 3000 --no-notify",
+    "compile:css": "sass --style=compressed --no-source-map sass/main.scss css/style.css",
+    "prefix:css": "postcss css/style.css --use autoprefixer --replace --no-map",
+    "build:css": "npm-run-all compile:css prefix:css"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "not dead"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "browser-sync": "^3.0.4",
+    "npm-run-all2": "^8.0.4",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "sass": "^1.109.0"
+  }
+}

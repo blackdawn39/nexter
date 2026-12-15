@@ -1,0 +1,56 @@
+@use "base" as *;
+
+.realtors {
+    grid-column: col-start 7 / full-end;
+    padding: 4rem 3rem;
+    background-color: $color-secondary;
+
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    gap: 4rem;
+
+    @include down($bp-large) {
+        grid-column: full-start / full-end;
+        padding: 6rem 2rem;
+    }
+
+    &__list {
+        display: grid;
+        gap: clamp(3rem, 5vh, 5rem);
+
+        @include down($bp-large) {
+            grid-template-columns: repeat(3, auto);
+        }
+
+        @include down($bp-medium) {
+            grid-template-columns: auto;
+        }
+    }
+}
+
+.realtor {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    &__img {
+        flex: none;
+        width: 7rem;
+        border-radius: 50%;
+    }
+
+    &__sold {
+        font-size: 1.5rem;
+        color: $color-grey-light-2;
+    }
+
+    &__link {
+        display: inline-block;
+        padding: 1rem 0;
+        font-size: 1.5rem;
+        color: $color-primary;
+
+        &:hover { color: #fff; }
+    }
+}

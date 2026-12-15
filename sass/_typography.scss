@@ -1,0 +1,63 @@
+@use "base" as *;
+
+@mixin heading($size) {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: $size;
+}
+
+.heading-1 {
+    @include heading(clamp(3.8rem, 5vw, 6.4rem));
+    color: $color-grey-light-1;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.heading-2 {
+    @include heading(clamp(3.2rem, 3.6vw, 4.4rem));
+    font-style: italic;
+    line-height: 1.15;
+    color: $color-grey-dark-1;
+    text-wrap: balance;
+
+    &--light { color: $color-grey-light-1; }
+}
+
+.heading-3 {
+    @include heading(2rem);
+    line-height: 1.3;
+    color: $color-grey-dark-1;
+
+    &--light { color: $color-grey-light-1; }
+}
+
+// Short gold line above a heading
+.eyebrow {
+    @include heading(1.6rem);
+    text-transform: uppercase;
+    color: $color-primary-darker;
+
+    &--light { color: $color-primary; }
+}
+
+.section-header {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(3rem, 4vw, 5rem);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1.8rem 3rem;
+    background-color: $color-primary;
+    color: $color-secondary;
+    font-family: $font-display;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color .2s;
+
+    &:hover { background-color: $color-primary-dark; }
+}

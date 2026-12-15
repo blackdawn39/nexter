@@ -1,0 +1,123 @@
+// COLOR VARIABLES
+$color-primary: #c69963;
+$color-primary-dark: #B28451;
+$color-primary-darker: #85602f; // readable gold on light backgrounds (WCAG AA)
+
+$color-secondary: #101d2c;
+
+$color-grey-light-1: #f9f7f6;
+$color-grey-light-2: #aaa;
+
+$color-grey-dark-1: #54483A;
+$color-grey-dark-2: #6D5D4B;
+
+// FONT VARIABLES
+$font-primary: 'Nunito', sans-serif;
+$font-display: 'Josefin Sans', sans-serif;
+
+// RESPONSIVE BREAKPOINTS (1em = 16px in media queries)
+$bp-large: 68.75em; // 1100px
+$bp-medium: 50em;   // 800px
+$bp-small: 37.5em;  // 600px
+
+// LAYOUT
+$bar-size: 8rem;        // width of the desktop sidebar
+$bar-size-mobile: 6rem; // height of the mobile top bar
+$section-space: clamp(6rem, 8vw, 10rem);
+
+@mixin down($breakpoint) {
+    @media only screen and (max-width: $breakpoint) {
+        @content;
+    }
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%; // 1rem = 10px; text does not shrink on small screens
+    scroll-behavior: smooth;
+
+    @include down($bp-large) {
+        scroll-padding-top: $bar-size-mobile;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    font-family: $font-primary;
+    font-size: 1.7rem;
+    line-height: 1.6;
+    color: $color-grey-dark-2;
+    background-color: #fff;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul { list-style: none; }
+
+// Sections receive focus from menu links, only to move the reading position
+[tabindex="-1"]:focus { outline: none; }
+
+:focus-visible {
+    outline: 3px solid $color-primary;
+    outline-offset: 3px;
+}
+
+// MAIN GRID: sidebar + two flexible margins + 8 centre columns
+.container {
+    display: grid;
+    grid-template-columns:
+        [sidebar-start] $bar-size
+        [sidebar-end full-start] minmax(3rem, 1fr)
+        [center-start] repeat(8, [col-start] minmax(0, 14rem) [col-end])
+        [center-end] minmax(3rem, 1fr) [full-end];
+
+    @include down($bp-large) {
+        padding-top: $bar-size-mobile;
+        grid-template-columns:
+            [full-start] minmax(2rem, 1fr)
+            [center-start] repeat(8, [col-start] minmax(0, 14rem) [col-end])
+            [center-end] minmax(2rem, 1fr) [full-end];
+    }
+}
+
+// Subgrid lets every section use the same named lines
+.main {
+    grid-column: full-start / full-end;
+    display: grid;
+    grid-template-columns: subgrid;
+}
+
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    color: $color-secondary;
+
+    &:not(:focus) { transform: translateY(-200%); }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

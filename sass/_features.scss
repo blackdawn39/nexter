@@ -1,0 +1,31 @@
+@use "base" as *;
+
+.features {
+    grid-column: center-start / center-end;
+    padding: $section-space 0;
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+        gap: clamp(3rem, 5vw, 6rem);
+    }
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-content: start;
+    gap: 1rem 2rem;
+
+    &__icon {
+        grid-row: 1 / span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+        fill: $color-primary;
+
+        @include down($bp-small) {
+            width: 3.6rem;
+            height: 3.6rem;
+        }
+    }
+}

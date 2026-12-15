@@ -1,0 +1,72 @@
+@use "base" as *;
+
+.story {
+    grid-column: full-start / full-end;
+    display: grid;
+    grid-template-columns: subgrid;
+
+    &__pictures {
+        grid-column: full-start / col-end 4;
+        min-height: 52rem;
+        padding: 6rem 0 6rem 6rem;
+        background:
+            linear-gradient(rgba($color-primary, .5), rgba($color-primary, .5)),
+            url(../img/back.jpg) center / cover $color-primary;
+
+        // The two pictures overlap by sharing grid cells
+        display: grid;
+        grid-template: repeat(6, 1fr) / repeat(6, 1fr);
+
+        @include down($bp-medium) {
+            grid-column: full-start / full-end;
+            min-height: 0;
+            aspect-ratio: 4 / 3;
+            max-height: 60rem;
+            width: 100%;
+            padding: clamp(2rem, 6vw, 6rem);
+        }
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        &--1 {
+            grid-area: 1 / 1 / 6 / 6;
+            box-shadow: 0 2rem 5rem rgba(#000, .15);
+        }
+
+        &--2 {
+            grid-area: 4 / 3 / 7 / 7;
+            z-index: 1;
+            box-shadow: 0 2rem 5rem rgba(#000, .3);
+
+            // Reaches into the text column on larger screens
+            @media only screen and (min-width: 50.0625em) {
+                width: calc(100% + 4rem);
+                max-width: none;
+            }
+        }
+    }
+
+    &__content {
+        grid-column: col-start 5 / full-end;
+        padding: 8rem clamp(3rem, 7vw, 12rem);
+        padding-left: clamp(8rem, 9vw, 14rem);
+        background-color: $color-grey-light-1;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 2.5rem;
+
+        @include down($bp-medium) {
+            grid-column: full-start / full-end;
+            padding: 6rem 2rem;
+        }
+    }
+
+    &__text { font-style: italic; }
+}
