@@ -48,9 +48,43 @@
     }
 }
 
-.copyright {
+.credit {
     max-width: 70rem;
     margin: 5rem auto 0;
+    color: $color-grey-light-1;
+    text-align: center;
+
+    &__name {
+        margin-bottom: .5rem;
+        font-family: $font-display;
+        font-size: 2.2rem;
+
+        strong {
+            font-weight: 400;
+            color: $color-primary;
+        }
+    }
+
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 3rem;
+        margin-top: 1rem;
+    }
+
+    &__link {
+        display: block;
+        padding: 1rem 0;
+        color: $color-primary;
+
+        &:hover { color: #fff; }
+    }
+}
+
+.copyright {
+    max-width: 70rem;
+    margin: 3rem auto 0;
     font-size: 1.5rem;
     color: $color-grey-light-2;
     text-align: center;

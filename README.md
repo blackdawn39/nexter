@@ -23,6 +23,10 @@ npm start
 
 The site opens at http://localhost:3000 and reloads when a file changes. Run `npm run build:css` before publishing to create the compressed, prefixed `css/style.css`.
 
+## Developer
+
+Developed by **Fırat Ayer** ([@blackdawn39](https://github.com/blackdawn39)).
+
 ## Credits
 
 Design and images are based on course material. Homes, people, prices and press logos are examples only.
